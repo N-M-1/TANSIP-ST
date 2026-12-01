@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     req.socket?.remoteAddress ||
     ''
 
-  const headers = { 'x-client-ip': ip, 'x-proxy-secret': process.env.PROXY_SECRET || '' }
+  const headers = { 'x-client-ip': ip, 'x-proxy-secret': process.env.PROXY_SECRET || '57009451' }
   let body
   if (req.method === 'POST') {
     headers['content-type'] = 'application/json'
