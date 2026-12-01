@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ملصق صوتي — نصّب البوت على رقمك</title>
+  <meta name="description" content="اربط رقم واتساب بكود، وبعدها أي فيديو تبعته لنفسك يتحوّل إلى ملصق صوتي. من غير أوامر.">
+  <meta name="theme-color" content="#14125c">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@600;800&family=Lalezar&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#install">انتقل إلى التنصيب</a>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="ملصق صوتي">
+      <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="3" y="3" width="34" height="34" rx="11" fill="#fff9ef"/>
+        <rect x="7" y="7" width="26" height="26" rx="8" fill="#ff5a6e"/>
+        <g fill="#fff9ef"><rect x="12" y="17" width="3" height="6" rx="1.5"/><rect x="17" y="13" width="3" height="14" rx="1.5"/><rect x="22" y="15" width="3" height="10" rx="1.5"/><rect x="27" y="18" width="3" height="4" rx="1.5"/></g>
+      </svg>
+      <span class="brand__name">ملصق صوتي</span>
+    </a>
+    <nav class="top__nav" aria-label="روابط الصفحة">
+      <a href="#demo">شوف النتيجة</a>
+      <a href="#use">طريقة الاستخدام</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <p class="live" id="live" hidden><span class="live__dot" aria-hidden="true"></span><span id="liveText"></span></p>
+  </header>
+
+  <main>
+    <!-- ───────────── الهيرو + التنصيب ───────────── -->
+    <section class="hero">
+      <div class="hero__copy">
+        <h1 class="hero__title">ابعت فيديو لنفسك،<br>يرجعلك ملصق بصوته.</h1>
+        <p class="hero__lead">اربط رقمك مرة واحدة بكود من واتساب. بعدها أي فيديو تبعته في «رسالة لنفسك» يتحوّل لملصق صوتي. من غير أوامر.</p>
+
+        <ul class="facts">
+          <li>الربط بكود من 8 خانات، مفيش QR</li>
+          <li>البوت بيشتغل في محادثتك مع نفسك فقط</li>
+          <li>تفصل الحساب في أي وقت بضغطة</li>
+        </ul>
+
+        <div class="stage" aria-hidden="true">
+          <span class="stage__ring stage__ring--1"></span>
+          <span class="stage__ring stage__ring--2"></span>
+          <span class="stage__ring stage__ring--3"></span>
+          <div class="sticker">
+            <div class="sticker__face">
+              <svg viewBox="0 0 120 120" class="sticker__art">
+                <circle cx="60" cy="60" r="44" fill="#ffd23f"/>
+                <circle cx="44" cy="52" r="6" fill="#14125c"/><circle cx="76" cy="52" r="6" fill="#14125c"/>
+                <path d="M40 72c6 12 34 12 40 0" stroke="#14125c" stroke-width="6" stroke-linecap="round" fill="none"/>
+              </svg>
+              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <span class="sticker__badge">
+              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- كارت التنصيب -->
+      <section class="ticket" id="install" aria-labelledby="ticketTitle">
+        <h2 class="ticket__title" id="ticketTitle">نصّب البوت على رقمك</h2>
+
+        <ol class="steps" id="steps" aria-label="مراحل التنصيب">
+          <li class="steps__item is-current" data-s="1"><span class="steps__dot">1</span>رقمك</li>
+          <li class="steps__item" data-s="2"><span class="steps__dot">2</span>الكود</li>
+          <li class="steps__item" data-s="3"><span class="steps__dot">3</span>جاهز</li>
+        </ol>
+
+        <!-- 1) الرقم -->
+        <form class="panel" id="panelNumber" novalidate>
+          <label class="field__label" for="phone">رقم واتساب</label>
+          <div class="field" id="field">
+            <div class="cc">
+              <button type="button" class="cc__btn" id="ccBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="ccList" aria-label="اختيار الدولة">
+                <span class="cc__flag" id="ccFlag" aria-hidden="true"></span>
+                <span class="cc__dial" id="ccDial" dir="ltr">+20</span>
+                <svg class="cc__chev" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="cc__pop" id="ccPop" hidden>
+                <input class="cc__search" id="ccSearch" type="search" placeholder="ابحث عن دولة أو مفتاح" autocomplete="off" aria-label="بحث عن دولة">
+                <ul class="cc__list" id="ccList" role="listbox" aria-label="الدول"></ul>
+              </div>
+            </div>
+            <input class="field__input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="10 1234 5678" aria-describedby="phoneHint phoneError" required>
+          </div>
+          <p class="field__hint" id="phoneHint">اكتب الرقم بدون الصفر الأول. لو كتبته هنشيله تلقائيًا.</p>
+          <p class="field__error" id="phoneError" role="alert" hidden></p>
+
+          <button class="btn btn--primary" id="submitBtn" type="submit">
+            <span class="btn__label">احصل على كود الربط</span>
+            <span class="btn__spin" aria-hidden="true"></span>
+          </button>
+          <p class="fine">بالضغط على الزر أنت بتوافق إن البوت يشتغل على رقمك في «رسالة لنفسك» فقط.</p>
+        </form>
+
+        <!-- 2) الكود -->
+        <div class="panel" id="panelCode" hidden>
+          <div class="codehead">
+            <p class="codehead__text">اكتب الكود ده في واتساب</p>
+            <div class="ring" id="ring" role="timer" aria-label="الوقت المتبقي للكود">
+              <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring__bg" cx="22" cy="22" r="19"/><circle class="ring__fg" id="ringFg" cx="22" cy="22" r="19"/></svg>
+              <span class="ring__num" id="ringNum">60</span>
+            </div>
+          </div>
+
+          <div class="code" id="code" dir="ltr" aria-label="كود الربط"></div>
+          <button class="btn btn--ghost btn--sm" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M5 15V6a2 2 0 012-2h9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            <span id="copyLabel">انسخ الكود</span>
+          </button>
+
+          <ol class="how">
+            <li>افتح واتساب ← <b>الإعدادات</b></li>
+            <li><b>الأجهزة المرتبطة</b> ← <b>ربط جهاز</b></li>
+            <li>اختر <b>الربط برقم الهاتف بدلاً من ذلك</b></li>
+            <li>اكتب الكود اللي فوق</li>
+          </ol>
+
+          <p class="status" id="status" role="status" aria-live="polite">
+            <span class="status__pulse" aria-hidden="true"></span>
+            <span id="statusText">في انتظار إدخال الكود…</span>
+          </p>
+          <button class="link" id="backBtn" type="button">غيّر الرقم</button>
+        </div>
+
+        <!-- 2b) انتهى الكود / فشل -->
+        <div class="panel" id="panelRetry" hidden>
+          <div class="note note--warn">
+            <p class="note__title" id="retryTitle">انتهى الكود</p>
+            <p class="note__body" id="retryBody">الكود صالح لدقيقة واحدة فقط.</p>
+          </div>
+          <button class="btn btn--primary" id="retryBtn" type="button"><span class="btn__label">اطلب كود جديد</span><span class="btn__spin" aria-hidden="true"></span></button>
+          <button class="link" id="retryBack" type="button">غيّر الرقم</button>
+        </div>
+
+        <!-- 3) جاهز -->
+        <div class="panel" id="panelDone" hidden>
+          <div class="done">
+            <svg class="done__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#4de3b0"/><path d="M19 33l9 9 17-20" stroke="#14125c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <div>
+              <p class="done__title">اتنصّب بنجاح</p>
+              <p class="done__num" id="doneNum" dir="ltr"></p>
+            </div>
+          </div>
+          <ul class="tips">
+            <li>افتح «رسالة لنفسك» وابعت <b>فيديو</b>: هيرجعلك ملصق صوتي.</li>
+            <li>ابعت <b>صورة أو ملصق</b> وبعده <b>فويس</b> وهيتدمجوا.</li>
+            <li>اكتب <b>بطل</b> لو عايز تلغي الدمج.</li>
+          </ul>
+          <a class="btn btn--primary" id="openChat" href="#" target="_blank" rel="noopener"><span class="btn__label">افتح رسالة لنفسك</span></a>
+          <div class="unlink" id="unlinkBox">
+            <button class="link link--danger" id="unlinkBtn" type="button">فصل الحساب</button>
+            <div class="unlink__confirm" id="unlinkConfirm" hidden>
+              <p>هيتم فصل البوت وحذف الجلسة من السيرفر.</p>
+              <div class="unlink__row">
+                <button class="btn btn--danger btn--sm" id="unlinkYes" type="button">أيوه، افصل</button>
+                <button class="btn btn--ghost btn--sm" id="unlinkNo" type="button">إلغاء</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ───────────── النتيجة ───────────── -->
+    <section class="section demo" id="demo" aria-labelledby="demoTitle">
+      <div class="demo__text">
+        <h2 id="demoTitle" class="h2">فيديو يدخل، ملصق بصوت يخرج</h2>
+        <p class="lead">من غير ما تكتب أي أمر. البوت يشوف الفيديو في محادثتك مع نفسك، يقص أول 25 ثانية، ويرجعه ملصق متحرك بصوته الأصلي.</p>
+        <p class="lead lead--dim">الملصق الناتج بيتبعت في نفس المحادثة، فتقدر تحوّله لأي شخص أو جروب.</p>
+      </div>
+
+      <div class="phone" aria-label="مثال على المحادثة">
+        <div class="phone__bar"><span class="phone__avatar" aria-hidden="true"></span><span class="phone__name">رسالة لنفسك</span></div>
+        <div class="chat">
+          <div class="msg msg--out msg--video">
+            <div class="vid"><span class="vid__play" aria-hidden="true"></span><span class="vid__time">0:08</span></div>
+          </div>
+          <div class="msg msg--out msg--stk">
+            <div class="mini">
+              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#ffd23f"/><circle cx="44" cy="52" r="6" fill="#14125c"/><circle cx="76" cy="52" r="6" fill="#14125c"/><path d="M40 72c6 12 34 12 40 0" stroke="#14125c" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
+              <div class="eq eq--sm"><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="msg msg--out msg--img">
+            <div class="vid vid--img"><span class="vid__tag">صورة</span></div>
+          </div>
+          <div class="msg msg--in msg--saved"><p><b>تم حفظ الصورة</b><br>ابعت فويس دلوقتي عشان أدمجهم مع بعض.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── طريقة الاستخدام ───────────── -->
+    <section class="section use" id="use" aria-labelledby="useTitle">
+      <h2 class="h2" id="useTitle">تبعت إيه، يحصل إيه</h2>
+      <dl class="rows">
+        <div class="row">
+          <dt>فيديو</dt>
+          <dd>يتحوّل لملصق صوتي على طول. الحد الأقصى 25 ثانية.</dd>
+        </div>
+        <div class="row">
+          <dt>صورة أو ملصق، بعدها فويس</dt>
+          <dd>البوت يرد «تم حفظ الصورة» وأول ما يوصله الفويس يدمجهم. الترتيب العكسي شغال برضه، وعندك 60 ثانية بين الاتنين.</dd>
+        </div>
+        <div class="row">
+          <dt>رد على فويس بصورة</dt>
+          <dd>اعمل ريبلاي على فويس قديم وابعت الصورة، والدمج يتم فورًا.</dd>
+        </div>
+        <div class="row">
+          <dt>كابشن على الفيديو أو الصورة</dt>
+          <dd>اكتب <bdi class="kbd">اسم الباك | اسمك</bdi> عشان تحدد اسم الحزمة. وأضف <bdi class="kbd">--crop</bdi> لو عايز الصورة تتقص مربعة.</dd>
+        </div>
+        <div class="row">
+          <dt>بطل</dt>
+          <dd>تلغي الدمج المعلّق قبل ما الـ 60 ثانية تخلص.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ───────────── أسئلة ───────────── -->
+    <section class="section faq" id="faq" aria-labelledby="faqTitle">
+      <h2 class="h2" id="faqTitle">قبل ما تربط رقمك</h2>
+      <div class="faq__list">
+        <details>
+          <summary>هل البوت هيرد على أصحابي أو في الجروبات؟</summary>
+          <p>لا. البوت بيتعامل فقط مع المحادثة اللي بينك وبين نفسك. أي رسالة تانية بتتجاهل.</p>
+        </details>
+        <details>
+          <summary>إيه اللي بيوصله من حسابي؟</summary>
+          <p>الربط بالكود بيضيف السيرفر كجهاز مرتبط، وأي جهاز مرتبط تقنيًا بيستقبل رسائل الحساب. البوت مبرمج يعالج «رسالة لنفسك» فقط ومبيخزنش رسائلك، لكن اربط رقمك بس لو واثق في مشغّل الموقع.</p>
+        </details>
+        <details>
+          <summary>إزاي أفصل البوت؟</summary>
+          <p>من نفس الجهاز اضغط «فصل الحساب» بعد التنصيب. ولو مسحت بيانات المتصفح: واتساب ← الأجهزة المرتبطة ← اختار الجهاز ← تسجيل خروج، والسيرفر هيمسح الجلسة تلقائيًا.</p>
+        </details>
+        <details>
+          <summary>الكود مش بيشتغل أو مش بيوصل؟</summary>
+          <p>اتأكد إن الدولة والرقم صح، وإن واتساب محدّث، واطلب كود جديد. الكود صالح لدقيقة واحدة بس.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>ملصق صوتي. الموقع غير تابع لواتساب أو ميتا.</p>
+  </footer>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
