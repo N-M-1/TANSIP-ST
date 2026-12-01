@@ -1,0 +1,21 @@
+{
+  "name": "st-installer",
+  "version": "1.0.0",
+  "description": "موقع تنصيب بوت الملصقات الصوتية على رقم واتساب عن طريق Pairing Code",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check lib/session-manager.js && node --check lib/bridge.js && node --check lib/config.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "pino": "^9.5.0"
+  },
+  "optionalDependencies": {
+    "sharp": "0.34.5"
+  }
+}
