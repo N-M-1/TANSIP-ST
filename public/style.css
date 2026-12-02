@@ -323,6 +323,18 @@ html[dir='rtl'] .ticket::before { background: linear-gradient(225deg, var(--pape
 .foot { max-width: 1200px; margin: 0 auto; padding: 28px var(--gutter) 48px; border-top: 1px solid var(--line); color: var(--text-dim); font-size: 0.9rem; }
 .foot p { margin: 0; }
 
+/* ───────── تواصل مع المطوّر ───────── */
+.contact-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #25d366; color: #0b2e1a; font-family: var(--font-body); font-weight: 700; text-decoration: none; border-radius: 14px; box-shadow: 0 5px 0 #159a47; transition: transform .1s, background .15s; }
+.contact-btn:hover { background: #3be07b; }
+.contact-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #159a47; }
+.contact-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.contact-btn--top { margin-inline-start: auto; padding: 10px 18px; font-size: 0.95rem; }
+.contact-btn--hero { padding: 14px 24px; font-size: 1.1rem; }
+.contact { margin: 22px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.contact__hint { margin: 0; color: var(--text-dim); font-size: 0.95rem; }
+.foot__link { color: var(--yellow); font-weight: 600; }
+@media (max-width: 480px) { .contact-btn--top { padding: 8px 12px; font-size: 0.85rem; } .contact-btn--top svg { display: none; } .contact-btn--hero { width: 100%; } }
+
 /* ───────── استجابة ───────── */
 @media (max-width: 940px) {
   .hero { grid-template-columns: 1fr; }
