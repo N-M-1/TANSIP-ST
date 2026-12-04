@@ -409,3 +409,5 @@ html[dir='rtl'] .ticket::before { background: linear-gradient(225deg, var(--pape
   .stage__ring { display: none; }
   .eq i { transform: scaleY(0.6); }
 }
+
+.follow--top { padding-top: clamp(8px, 2vw, 20px); padding-bottom: clamp(20px, 4vw, 44px); }
