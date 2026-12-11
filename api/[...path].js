@@ -10,7 +10,7 @@ const json = (res, status, body) => {
 }
 
 export default async function handler(req, res) {
-  const base = (process.env.BACKEND_URL || 'http://93.115.106.210:2120').replace(/\/+$/, '')
+  const base = (process.env.BACKEND_URL || 'https://post-hours-ottawa-state.trycloudflare.com').replace(/\/+$/, '')
   if (!base) return json(res, 500, { error: { code: 'NOT_CONFIGURED', message: 'الخدمة غير مهيأة بعد (BACKEND_URL).' } })
 
   const url = new URL(req.url, 'http://localhost')
