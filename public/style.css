@@ -90,8 +90,13 @@ b, strong { font-weight: 600; }
   font-size: clamp(1.9rem, 5.6vw, 3.1rem); font-weight: 700;
   line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance;
 }
-/* العدّاد الحي متشال من الشكل، بس لسه في الصفحة عشان app.js */
-.live { display: none; }
+/* العدّاد الحي */
+.live {
+  max-width: var(--wrap); margin: 16px auto 0; padding: 0 var(--gutter);
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.84rem; font-weight: 500; color: var(--muted);
+}
+.live__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: ping 2.4s infinite; }
 
 /* ───────── كروت الأدوات ───────── */
 .cards {
