@@ -3,77 +3,80 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ملصق صوتي — نصّب البوت على رقمك</title>
-  <meta name="description" content="اربط رقم واتساب بكود، وبعدها أي فيديو تبعته لنفسك يتحوّل إلى ملصق صوتي. من غير أوامر.">
-  <meta name="theme-color" content="#14125c">
+  <title>تنصيب</title>
+  <meta name="description" content="أدوات على رقم واتساب، من غير أوامر.">
+  <meta name="theme-color" content="#F6F6F2">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@600;800&family=Lalezar&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <a class="skip" href="#install">انتقل إلى التنصيب</a>
 
   <header class="top">
-    <a class="brand" href="/" aria-label="ملصق صوتي">
+    <a class="brand" href="/" aria-label="تنصيب">
       <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="3" y="3" width="34" height="34" rx="11" fill="#fff9ef"/>
-        <rect x="7" y="7" width="26" height="26" rx="8" fill="#ff5a6e"/>
-        <g fill="#fff9ef"><rect x="12" y="17" width="3" height="6" rx="1.5"/><rect x="17" y="13" width="3" height="14" rx="1.5"/><rect x="22" y="15" width="3" height="10" rx="1.5"/><rect x="27" y="18" width="3" height="4" rx="1.5"/></g>
+        <rect width="40" height="40" rx="12" fill="currentColor"/>
+        <g fill="#fff">
+          <rect x="11" y="17" width="3.6" height="6" rx="1.8"/>
+          <rect x="17.2" y="12" width="3.6" height="16" rx="1.8"/>
+          <rect x="23.4" y="15" width="3.6" height="10" rx="1.8"/>
+        </g>
       </svg>
-      <span class="brand__name">ملصق صوتي</span>
+      <span class="brand__name">تنصيب</span>
     </a>
-    <nav class="top__nav" aria-label="روابط الصفحة">
-      <a href="#demo">شوف النتيجة</a>
-      <a href="#use">طريقة الاستخدام</a>
-      <a href="#faq">أسئلة</a>
-    </nav>
-    <p class="live" id="live" hidden><span class="live__dot" aria-hidden="true"></span><span id="liveText"></span></p>
-  <a class="contact-btn contact-btn--top" href="https://t.me/L0A7A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span>تواصل مع المطوّر</span></a>
+
+    <a class="contact-btn" href="https://t.me/L0A7A" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+      <span>تواصل مع المطوّر</span>
+    </a>
   </header>
 
   <main>
-    <!-- ───────────── الهيرو + التنصيب ───────────── -->
-    <section class="hero">
-      <div class="hero__copy">
-        <h1 class="hero__title">ابعت فيديو لنفسك،<br>يرجعلك ملصق بصوته.</h1>
-        <p class="hero__lead">اربط رقمك مرة واحدة بكود من واتساب. بعدها أي فيديو تبعته في «رسالة لنفسك» يتحوّل لملصق صوتي. من غير أوامر.</p>
-
-        <ul class="facts">
-          <li>الربط بكود من 8 خانات، مفيش QR</li>
-          <li>البوت بيشتغل في محادثتك مع نفسك فقط</li>
-          <li>تفصل الحساب في أي وقت بضغطة</li>
-        </ul>
-
-        <div class="contact">
-          <a class="contact-btn contact-btn--hero" href="https://t.me/L0A7A" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg><span>تواصل مع المطوّر على تليجرام</span></a>
-          <p class="contact__hint">عندك سؤال أو مشكلة؟ كلّمني مباشرة.</p>
-        </div>
-
-        <div class="stage" aria-hidden="true">
-          <span class="stage__ring stage__ring--1"></span>
-          <span class="stage__ring stage__ring--2"></span>
-          <span class="stage__ring stage__ring--3"></span>
-          <div class="sticker">
-            <div class="sticker__face">
-              <svg viewBox="0 0 120 120" class="sticker__art">
-                <circle cx="60" cy="60" r="44" fill="#ffd23f"/>
-                <circle cx="44" cy="52" r="6" fill="#14125c"/><circle cx="76" cy="52" r="6" fill="#14125c"/>
-                <path d="M40 72c6 12 34 12 40 0" stroke="#14125c" stroke-width="6" stroke-linecap="round" fill="none"/>
-              </svg>
-              <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-            <span class="sticker__badge">
-              <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
-            </span>
-          </div>
-        </div>
+  <section class="follow" id="channel-top" aria-labelledby="channelTitleTop">
+    <div class="follow__inner">
+      <div class="follow__copy">
+        <p class="follow__eyebrow"><span class="follow__pulse" aria-hidden="true"></span>قناة واتساب</p>
+        <h2 class="follow__title" id="channelTitleTop">ستيكر بصوت يبو عمو</h2>
       </div>
+      <a class="follow-btn" href="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.9 7.9a5.8 5.8 0 000 8.2M16.1 7.9a5.8 5.8 0 010 8.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M4.7 4.7a10.3 10.3 0 000 14.6M19.3 4.7a10.3 10.3 0 010 14.6" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".5"/></svg>
+        <span>تابع القناة</span>
+      </a>
+    </div>
+  </section>
 
-      <!-- كارت التنصيب -->
-      <section class="ticket" id="install" aria-labelledby="ticketTitle">
-        <h2 class="ticket__title" id="ticketTitle">نصّب البوت على رقمك</h2>
+    <h1 class="hero">أدوات على رقمك، من غير أوامر.</h1>
+    <p class="live" id="live" hidden><span id="liveText"></span></p>
+
+    <div class="cards">
+      <article class="card card--voice">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <h2 class="card__title">ملصق صوتي</h2>
+        <p class="card__text">ابعت فيديو، يرجعلك ملصق متحرك بصوته.</p>
+      </article>
+
+      <article class="card card--theme">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+        </span>
+        <h2 class="card__title">ثيم</h2>
+        <p class="card__text">غيّر شكل الجروبات بثيم جاهز.</p>
+      </article>
+
+      <article class="card card--soon">
+        <span class="card__icon card__icon--plus" aria-hidden="true">+</span>
+        <h2 class="card__title">أدوات تانية</h2>
+      </article>
+    </div>
+
+    <section class="install" id="install" aria-labelledby="ticketTitle">
+      <div class="ticket">
+        <h2 class="ticket__title" id="ticketTitle">نصّب على رقمك</h2>
 
         <ol class="steps" id="steps" aria-label="مراحل التنصيب">
           <li class="steps__item is-current" data-s="1"><span class="steps__dot">1</span>رقمك</li>
@@ -96,17 +99,15 @@
                 <ul class="cc__list" id="ccList" role="listbox" aria-label="الدول"></ul>
               </div>
             </div>
-            <input class="field__input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="10 1234 5678" aria-describedby="phoneHint phoneError" required>
+            <input class="field__input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" dir="ltr" placeholder="10 1234 5678" aria-describedby="phoneError" required>
           </div>
-          <p class="field__hint" id="phoneHint">اكتب الرقم بدون الصفر الأول. لو كتبته هنشيله تلقائيًا.</p>
           <p class="field__error" id="phoneError" role="alert" hidden></p>
-          <p class="gate-note">ملاحظة: بمجرد التنصيب هيتم تلقائيًا متابعة قنوات المطوّر والانضمام لجروبه، وده شرط لعمل البوت. لو خرجت منهم البوت هيقف لحد ما ترجع.</p>
 
           <button class="btn btn--primary" id="submitBtn" type="submit">
             <span class="btn__label">احصل على كود الربط</span>
             <span class="btn__spin" aria-hidden="true"></span>
           </button>
-          <p class="fine">بالضغط على الزر أنت بتوافق إن البوت يشتغل على رقمك في «رسالة لنفسك» فقط، وإنه يتابع قنوات المطوّر وينضم لجروبه.</p>
+          <p class="fine">بالضغط أنت بتوافق إن البوت يشتغل على «رسالة لنفسك» فقط، ويتابع قنوات المطوّر وينضم لجروبه.</p>
         </form>
 
         <!-- 2) الكود -->
@@ -152,7 +153,7 @@
         <!-- 3) جاهز -->
         <div class="panel" id="panelDone" hidden>
           <div class="done">
-            <svg class="done__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#4de3b0"/><path d="M19 33l9 9 17-20" stroke="#14125c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <svg class="done__check" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#0E7A63"/><path d="M19 33l9 9 17-20" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
             <div>
               <p class="done__title">اتنصّب بنجاح</p>
               <p class="done__num" id="doneNum" dir="ltr"></p>
@@ -176,141 +177,9 @@
             </div>
           </div>
         </div>
-      </section>
-    </section>
-
-    <!-- ───────── تابع القناة (فوق) ───────── -->
-<section class="section follow follow--top" id="channel-top" aria-labelledby="channelTitleTop">
-  <div class="follow__card">
-    <span class="follow__badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.9 7.9a5.8 5.8 0 000 8.2M16.1 7.9a5.8 5.8 0 010 8.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M4.7 4.7a10.3 10.3 0 000 14.6M19.3 4.7a10.3 10.3 0 010 14.6" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".5"/></svg>
-    </span>
-
-    <div class="follow__copy">
-      <p class="follow__eyebrow"><span class="follow__pulse" aria-hidden="true"></span>قناة واتساب</p>
-      <h2 class="follow__title" id="channelTitleTop">ستيكر بصوت يبو عمو <svg class="follow__heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.1 10.6 18.8C5.6 14.4 2.3 11.4 2.3 7.7 2.3 4.7 4.7 2.3 7.7 2.3c1.7 0 3.3.8 4.3 2a5.4 5.4 0 0 1 4.3-2c3 0 5.4 2.4 5.4 5.4 0 3.7-3.3 6.7-8.3 11.1z" fill="#fff" stroke="rgba(26,23,69,.45)" stroke-width="1.5" stroke-linejoin="round"/></svg></h2>
-      <p class="follow__text">كل تحديث في البوت، وأي عطل أو تغيير في طريقة الشغل، بيتنشر على القناة الأول. تابعها عشان تعرف قبل ما تحتاج تسأل.</p>
-    </div>
-
-    <div class="follow__action">
-      <a class="follow-btn" href="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.9 7.9a5.8 5.8 0 000 8.2M16.1 7.9a5.8 5.8 0 010 8.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M4.7 4.7a10.3 10.3 0 000 14.6M19.3 4.7a10.3 10.3 0 010 14.6" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".5"/></svg>
-        <span>تابع القناة</span>
-      </a>
-      <p class="follow__note">بتفتح في واتساب على طول</p>
-    </div>
-  </div>
-</section>
-
-    <!-- ───────────── النتيجة ───────────── -->
-    <section class="section demo" id="demo" aria-labelledby="demoTitle">
-      <div class="demo__text">
-        <h2 id="demoTitle" class="h2">فيديو يدخل، ملصق بصوت يخرج</h2>
-        <p class="lead">من غير ما تكتب أي أمر. البوت يشوف الفيديو في محادثتك مع نفسك، يقص أول 25 ثانية، ويرجعه ملصق متحرك بصوته الأصلي.</p>
-        <p class="lead lead--dim">الملصق الناتج بيتبعت في نفس المحادثة، فتقدر تحوّله لأي شخص أو جروب.</p>
-      </div>
-
-      <div class="phone" aria-label="مثال على المحادثة">
-        <div class="phone__bar"><span class="phone__avatar" aria-hidden="true"></span><span class="phone__name">رسالة لنفسك</span></div>
-        <div class="chat">
-          <div class="msg msg--out msg--video">
-            <div class="vid"><span class="vid__play" aria-hidden="true"></span><span class="vid__time">0:08</span></div>
-          </div>
-          <div class="msg msg--out msg--stk">
-            <div class="mini">
-              <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#ffd23f"/><circle cx="44" cy="52" r="6" fill="#14125c"/><circle cx="76" cy="52" r="6" fill="#14125c"/><path d="M40 72c6 12 34 12 40 0" stroke="#14125c" stroke-width="6" stroke-linecap="round" fill="none"/></svg>
-              <div class="eq eq--sm"><i></i><i></i><i></i><i></i><i></i></div>
-            </div>
-          </div>
-          <div class="msg msg--out msg--img">
-            <div class="vid vid--img"><span class="vid__tag">صورة</span></div>
-          </div>
-          <div class="msg msg--in msg--saved"><p><b>تم حفظ الصورة</b><br>ابعت فويس دلوقتي عشان أدمجهم مع بعض.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ───────────── طريقة الاستخدام ───────────── -->
-    <section class="section use" id="use" aria-labelledby="useTitle">
-      <h2 class="h2" id="useTitle">تبعت إيه، يحصل إيه</h2>
-      <dl class="rows">
-        <div class="row">
-          <dt>فيديو</dt>
-          <dd>يتحوّل لملصق صوتي على طول. الحد الأقصى 25 ثانية.</dd>
-        </div>
-        <div class="row">
-          <dt>صورة أو ملصق، بعدها فويس</dt>
-          <dd>البوت يرد «تم حفظ الصورة» وأول ما يوصله الفويس يدمجهم. الترتيب العكسي شغال برضه، وعندك 60 ثانية بين الاتنين.</dd>
-        </div>
-        <div class="row">
-          <dt>رد على فويس بصورة</dt>
-          <dd>اعمل ريبلاي على فويس قديم وابعت الصورة، والدمج يتم فورًا.</dd>
-        </div>
-        <div class="row">
-          <dt>كابشن على الفيديو أو الصورة</dt>
-          <dd>اكتب <bdi class="kbd">اسم الباك | اسمك</bdi> عشان تحدد اسم الحزمة. وأضف <bdi class="kbd">--crop</bdi> لو عايز الصورة تتقص مربعة.</dd>
-        </div>
-        <div class="row">
-          <dt>بطل</dt>
-          <dd>تلغي الدمج المعلّق قبل ما الـ 60 ثانية تخلص.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <!-- ───────────── أسئلة ───────────── -->
-    <section class="section faq" id="faq" aria-labelledby="faqTitle">
-      <h2 class="h2" id="faqTitle">قبل ما تربط رقمك</h2>
-      <div class="faq__list">
-        <details>
-          <summary>هل البوت هيرد على أصحابي أو في الجروبات؟</summary>
-          <p>لا. البوت بيتعامل فقط مع المحادثة اللي بينك وبين نفسك. أي رسالة تانية بتتجاهل.</p>
-        </details>
-        <details>
-          <summary>إيه اللي بيوصله من حسابي؟</summary>
-          <p>الربط بالكود بيضيف السيرفر كجهاز مرتبط، وأي جهاز مرتبط تقنيًا بيستقبل رسائل الحساب. البوت مبرمج يعالج «رسالة لنفسك» فقط ومبيخزنش رسائلك، لكن اربط رقمك بس لو واثق في مشغّل الموقع.</p>
-        </details>
-        <details>
-          <summary>ليه البوت بيتابع قنوات وينضم لجروب؟</summary>
-          <p>ده شرط لعمل البوت وبيتم مرة واحدة وقت التنصيب، ونفس الشيء لأي رابط جديد يتضاف بعد كده. لو خرجت من أي قناة أو الجروب، البوت مش هيرجّعك غصب، لكنه هيقف عن التحويل ويبعتلك الرابط لحد ما ترجع بنفسك.</p>
-        </details>
-        <details>
-          <summary>إزاي أفصل البوت؟</summary>
-          <p>من نفس الجهاز اضغط «فصل الحساب» بعد التنصيب. ولو مسحت بيانات المتصفح: واتساب ← الأجهزة المرتبطة ← اختار الجهاز ← تسجيل خروج، والسيرفر هيمسح الجلسة تلقائيًا.</p>
-        </details>
-        <details>
-          <summary>الكود مش بيشتغل أو مش بيوصل؟</summary>
-          <p>اتأكد إن الدولة والرقم صح، وإن واتساب محدّث، واطلب كود جديد. الكود صالح لدقيقة واحدة بس.</p>
-        </details>
       </div>
     </section>
   </main>
-
-  <!-- ───────── تابع القناة ───────── -->
-  <section class="section follow" id="channel" aria-labelledby="channelTitle">
-    <div class="follow__card">
-      <span class="follow__badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="34" height="34"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.9 7.9a5.8 5.8 0 000 8.2M16.1 7.9a5.8 5.8 0 010 8.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M4.7 4.7a10.3 10.3 0 000 14.6M19.3 4.7a10.3 10.3 0 010 14.6" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".5"/></svg>
-      </span>
-
-      <div class="follow__copy">
-        <p class="follow__eyebrow"><span class="follow__pulse" aria-hidden="true"></span>قناة واتساب</p>
-        <h2 class="follow__title" id="channelTitle">ستيكر بصوت يبو عمو <svg class="follow__heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.1 10.6 18.8C5.6 14.4 2.3 11.4 2.3 7.7 2.3 4.7 4.7 2.3 7.7 2.3c1.7 0 3.3.8 4.3 2a5.4 5.4 0 0 1 4.3-2c3 0 5.4 2.4 5.4 5.4 0 3.7-3.3 6.7-8.3 11.1z" fill="#fff" stroke="rgba(26,23,69,.45)" stroke-width="1.5" stroke-linejoin="round"/></svg></h2>
-        <p class="follow__text">كل تحديث في البوت، وأي عطل أو تغيير في طريقة الشغل، بيتنشر على القناة الأول. تابعها عشان تعرف قبل ما تحتاج تسأل.</p>
-      </div>
-
-      <div class="follow__action">
-        <a class="follow-btn" href="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M7.9 7.9a5.8 5.8 0 000 8.2M16.1 7.9a5.8 5.8 0 010 8.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M4.7 4.7a10.3 10.3 0 000 14.6M19.3 4.7a10.3 10.3 0 010 14.6" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" opacity=".5"/></svg>
-          <span>تابع القناة</span>
-        </a>
-        <p class="follow__note">بتفتح في واتساب على طول</p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <p>ملصق صوتي. الموقع غير تابع لواتساب أو ميتا. <a class="foot__link" href="https://t.me/L0A7A" target="_blank" rel="noopener">تواصل مع المطوّر</a></p>
-  </footer>
 
   <script src="/app.js" type="module"></script>
 </body>
