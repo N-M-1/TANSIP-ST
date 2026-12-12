@@ -89,6 +89,20 @@ b, strong { font-weight: 600; }
 }
 .follow-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 
+/* موجات أيقونة القناة */
+.wave-ico { overflow: visible; }
+.wave { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }
+.wave--in { animation: waveIn 2.8s ease-in-out infinite; }
+.wave--out { animation: waveOut 2.8s ease-in-out infinite; }
+@keyframes waveIn {
+  0%, 100% { transform: scale(0.94); opacity: 0.85; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes waveOut {
+  0%, 100% { transform: scale(0.9); opacity: 0.22; }
+  50% { transform: scale(1.16); opacity: 0.6; }
+}
+
 /* ───────── العنوان ───────── */
 .hero {
   max-width: var(--wrap); margin: 0 auto;
