@@ -1,6 +1,13 @@
 // بروكسي على Vercel: بيحوّل أي طلب /api/* إلى الباك إند (اللي لازم يشتغل على سيرفر دايم).
-// المتغيرات المطلوبة في Vercel: BACKEND_URL (مثال https://st-backend.onrender.com) و PROXY_SECRET.
+// عنوان الباك إند بييجي من صف 'tunnel_url' في جدول bot_state على Supabase (كاش دقيقة في الذاكرة)،
+// ولو القراءة فشلت بيرجع لمتغير البيئة BACKEND_URL. السر: PROXY_SECRET.
 const ALLOWED = new Set(['GET /api/stats', 'POST /api/pair', 'GET /api/status', 'POST /api/unlink'])
+
+const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/+$/, '')
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || ''
+const CACHE_MS = 60 * 1000
+const STATE_TIMEOUT_MS = 4000
+let cache = { url: '', at: 0 }
 
 const json = (res, status, body) => {
   res.statusCode = status
@@ -9,8 +16,40 @@ const json = (res, status, body) => {
   res.end(JSON.stringify(body))
 }
 
+// بيقرا لينك التونل من bot_state، ولو ماقدرش بيرجع لمتغير البيئة أو آخر قيمة ناجحة
+async function backendUrl() {
+  const now = Date.now()
+  if (cache.url && now - cache.at < CACHE_MS) return cache.url
+
+  if (SUPABASE_URL && SUPABASE_KEY) {
+    const ctrl = new AbortController()
+    const timer = setTimeout(() => ctrl.abort(), STATE_TIMEOUT_MS)
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/bot_state?id=eq.tunnel_url&select=value`, {
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+        signal: ctrl.signal,
+      })
+      if (r.ok) {
+        const rows = await r.json()
+        const v = Array.isArray(rows) && rows[0] && rows[0].value
+        if (typeof v === 'string' && /^https?:\/\//.test(v)) {
+          cache = { url: v.replace(/\/+$/, ''), at: now }
+          return cache.url
+        }
+      }
+    } catch {
+      // فشل القراءة: نكمل بالـfallback
+    } finally {
+      clearTimeout(timer)
+    }
+  }
+
+  const env = (process.env.BACKEND_URL || '').replace(/\/+$/, '')
+  return env || cache.url
+}
+
 export default async function handler(req, res) {
-  const base = (process.env.BACKEND_URL || 'http://93.115.106.210:2120').replace(/\/+$/, '')
+  const base = await backendUrl()
   if (!base) return json(res, 500, { error: { code: 'NOT_CONFIGURED', message: 'الخدمة غير مهيأة بعد (BACKEND_URL).' } })
 
   const url = new URL(req.url, 'http://localhost')
