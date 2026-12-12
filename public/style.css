@@ -123,6 +123,12 @@ b, strong { font-weight: 600; }
 .card__title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .card__text { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 .card--soon { border-style: dashed; background: transparent; }
+.card--soon .card__icon--plus { border-style: solid; background: var(--raised); color: var(--ink-2); }
+.card__badge {
+  margin-top: 10px; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.01em;
+}
 
 /* ───────── الفورم ───────── */
 .install { max-width: var(--wrap); margin: 0 auto; padding: clamp(36px, 7vw, 80px) var(--gutter) clamp(40px, 8vw, 96px); }
