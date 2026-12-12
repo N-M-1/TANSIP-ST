@@ -95,12 +95,12 @@ b, strong { font-weight: 600; }
 .wave--in { animation: waveIn 2.8s ease-in-out infinite; }
 .wave--out { animation: waveOut 2.8s ease-in-out infinite; }
 @keyframes waveIn {
-  0%, 100% { transform: scale(0.94); opacity: 0.85; }
-  50% { transform: scale(1.08); opacity: 1; }
+  0%, 100% { transform: scale(0.96); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
 }
 @keyframes waveOut {
-  0%, 100% { transform: scale(0.9); opacity: 0.22; }
-  50% { transform: scale(1.16); opacity: 0.6; }
+  0%, 100% { transform: scale(0.94); opacity: 0.32; }
+  50% { transform: scale(1.14); opacity: 0.62; }
 }
 
 /* ───────── العنوان ───────── */
