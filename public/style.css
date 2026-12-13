@@ -140,6 +140,57 @@ b, strong { font-weight: 600; }
 .card__text { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
 .card--mention .card__icon { background: var(--accent-soft); color: var(--accent); }
 
+/* ───────── كاروسيل الميزات ───────── */
+.card-dots { display: flex; gap: 7px; justify-content: center; margin-top: 18px; }
+.card-dots__dot {
+  width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px;
+  background: #2c2c29; cursor: pointer;
+  transition: background 0.3s, width 0.3s;
+}
+.card-dots__dot.is-active { background: var(--accent); width: 22px; }
+.card-dots__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.cards.is-carousel {
+  display: block; position: relative;
+  max-width: 640px;
+  height: var(--stage-h, 200px);
+  perspective: 1200px; perspective-origin: 50% 42%;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  transition: height 0.35s ease;
+}
+.cards.is-carousel.is-dragging { cursor: grabbing; }
+.cards.is-carousel:focus { outline: none; }
+.cards.is-carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: var(--r-l); }
+.cards.is-carousel::before,
+.cards.is-carousel::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: var(--edge, 24px);
+  z-index: 30; pointer-events: none;
+}
+.cards.is-carousel::before { right: 0; background: linear-gradient(to left, #000 18%, rgba(0, 0, 0, 0)); }
+.cards.is-carousel::after { left: 0; background: linear-gradient(to right, #000 18%, rgba(0, 0, 0, 0)); }
+.cards.is-carousel .card {
+  position: absolute; top: 0; left: 50%;
+  width: var(--card-w, 72%); max-width: 460px; min-height: 168px;
+  margin: 0;
+  transform: translate(-50%, 0);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: transform 0.62s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease, border-color 0.3s ease;
+  backface-visibility: hidden;
+  -webkit-user-select: none; user-select: none;
+}
+.cards.is-carousel.is-dragging .card { transition: none; }
+.cards.is-carousel .card.is-active { border-color: #3b3b37; }
+
+@media (max-width: 640px) {
+  .cards.is-carousel .card { width: 84%; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cards.is-carousel .card, .cards.is-carousel, .card-dots__dot { transition: none; }
+}
+
 /* ───────── الفورم ───────── */
 .install { max-width: var(--wrap); margin: 0 auto; padding: clamp(36px, 7vw, 80px) var(--gutter) clamp(40px, 8vw, 96px); }
 .ticket {

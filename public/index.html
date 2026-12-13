@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=7c4e21b9">
+  <link rel="stylesheet" href="/style.css?v=85f58cf3">
 </head>
 <body>
   <a class="skip" href="#install">انتقل إلى التنصيب</a>
@@ -51,7 +51,7 @@
     <h1 class="hero">أدوات على رقمك، من غير أوامر.</h1>
     <p class="live" id="live" hidden><span class="live__dot" aria-hidden="true"></span><span id="liveText"></span></p>
 
-    <div class="cards">
+    <div class="cards" id="cards" role="region" aria-roledescription="carousel" aria-label="الميزات" tabindex="0">
       <article class="card card--voice">
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 9v6h4l5 4V5L9 9H5z" fill="currentColor"/><path d="M17 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
@@ -75,6 +75,11 @@
         <h2 class="card__title">منشن</h2>
         <p class="card__text">منشن أعضاء محددين برسالتك في الجروب.</p>
       </article>
+    </div>
+    <div class="card-dots" id="cardDots" role="group" aria-label="التنقل بين الميزات">
+      <button class="card-dots__dot is-active" type="button" aria-current="true" aria-label="الميزة الأولى"></button>
+      <button class="card-dots__dot" type="button" aria-label="الميزة الثانية"></button>
+      <button class="card-dots__dot" type="button" aria-label="الميزة الثالثة"></button>
     </div>
 
     <section class="install" id="install" aria-labelledby="ticketTitle">
@@ -184,6 +189,7 @@
     </section>
   </main>
 
+  <script src="/carousel.js?v=17e1cbae"></script>
   <script src="/app.js?v=b6cb3c32" type="module"></script>
 </body>
 </html>
