@@ -1,23 +1,33 @@
-// تاج NEW على كارت الأمر الجديد.
-// يفضل ظاهر للزائر لحد أول مرة يشوف الكارت، وبعدها بيتسجل في localStorage فيختفي عنده هو بس من الزيارة اللي بعدها.
-// لو الجافاسكريبت اتأخر أو الـlocalStorage مقفول، التاج بيفضل ظاهر زي ما هو في HTML والصفحة مش بتتكسر.
+// مؤشر «أمر جديد» على جنبي الكارت.
+// بيظهر على الكارت النشط اللي فيه الأمر الجديد، ويفضل ظاهر لحد أول ما الزائر يفتحه، وبعدها يتسجل في localStorage فيختفي عنده هو بس.
+// ?nb=chev = نسخة الأسهم، من غير پاراميتر = نسخة الشرطة. أي پاراميتر nb= بيعرض المؤشر دايمًا (وضع معاينة) ومش بيسجل «شافه».
+// لو الجافاسكريبت اتأخر أو الـlocalStorage مقفول، الصفحة مش بتتكسر: المؤشر بيفضل شغال بمنطق الظهور على الكارت النشط.
 (() => {
-  const NEW_ID = 'rvo';
-  const KEY = 'tansip.seen.' + NEW_ID;
-  const badge = document.querySelector('.card__new[data-new-id="' + NEW_ID + '"]');
-  const hint = document.getElementById('newHint');
-  const card = badge ? badge.closest('.card') : null;
-  if (!badge && !hint) return;
+  const ID = 'rvo';
+  const KEY = 'tansip.seen.' + ID;
+  const card = document.querySelector('.card--rvo');
+  if (!card) return;
+  const marks = card.querySelectorAll('.card__newmark');
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('nb');
+  const preview = mode !== null;
+  const MODES = { chev: 'nb-chev', dots: 'nb-dots', edge: 'nb-edge' };
+  if (preview && MODES[mode]) document.documentElement.classList.add(MODES[mode]);
 
   const hide = () => {
-    if (badge) badge.classList.add('is-gone');
-    if (hint) hint.classList.add('is-gone');
+    for (const m of marks) m.classList.add('is-gone');
+    card.classList.add('is-seen');
   };
+
+  if (preview) {
+    const dots = document.querySelectorAll('#cardDots .card-dots__dot');
+    if (dots[3]) setTimeout(() => dots[3].click(), 500);
+    return;
+  }
 
   let seen = false;
   try { seen = window.localStorage.getItem(KEY) === '1'; } catch (e) { seen = false; }
   if (seen) { hide(); return; }
-  if (!card) return;
 
   let saved = false;
   const markSeen = () => {
@@ -29,9 +39,7 @@
     if (card.classList.contains('is-active')) { markSeen(); return true; }
     return false;
   };
-
   if (check()) return;
-
   if (typeof MutationObserver === 'function') {
     const obs = new MutationObserver(() => { if (check()) obs.disconnect(); });
     obs.observe(card, { attributes: true, attributeFilter: ['class'] });

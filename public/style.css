@@ -161,29 +161,49 @@ b, strong { font-weight: 600; }
 .card__icon--plus { background: var(--raised); border: 1px dashed var(--line); color: var(--muted); font-size: 1.35rem; }
 .card__title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .card__text { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
-/* تاج NEW على كارت الأمر الجديد */
-.card__new {
-  position: absolute; inset-block-start: 14px; inset-inline-end: 14px;
-  padding: 3px 9px 4px; border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.30);
-  background: rgba(255, 255, 255, 0.10);
-  color: #ffffff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em;
-  line-height: 1.6; text-transform: uppercase;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  pointer-events: none;
+/* مؤشر «أمر جديد» على جنبي الكارت — ٤ نسخ: ?nb=bars (افتراضي) | ?nb=chev | ?nb=dots | ?nb=edge */
+.card__newmark {
+  position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 999px;
+  background: #ffffff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
 }
-.card__new.is-gone { display: none; }
-/* تنبيه صغير فوق الكروسل إن فيه أمر جديد */
-.newhint {
-  max-width: var(--wrap); margin: 14px auto -8px; padding: 0 var(--gutter);
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 20px; font-size: 0.78rem; font-weight: 600; color: var(--muted);
+.card__newmark[data-side="right"] { right: -12px; }
+.card__newmark[data-side="left"] { left: -12px; }
+.card__newmark svg { display: none; }
+.card--rvo.is-active .card__newmark { opacity: 1; }
+.card__newmark.is-gone { display: none; }
+
+/* ب) سهم */
+.nb-chev .card__newmark {
+  top: 50%; bottom: auto; width: auto; height: auto; margin-top: -8px;
+  background: none; border-radius: 0; color: #ffffff;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
 }
-.newhint__dot {
-  flex: none; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--accent); box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.5);
+.nb-chev .card__newmark svg { display: block; }
+.nb-chev .card__newmark[data-side="left"] svg { transform: scaleX(-1); }
+
+/* ج) نقطتين متوهجتين */
+.nb-dots .card__newmark {
+  top: 50%; bottom: auto; width: 7px; height: 7px; margin-top: -3.5px;
+  border-radius: 50%; background: #ffffff;
+  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
 }
-.newhint.is-gone { visibility: hidden; }
+.nb-dots .card__newmark[data-side="right"] { right: -10px; }
+.nb-dots .card__newmark[data-side="left"] { left: -10px; }
+.nb-dots .card__newmark svg { display: none; }
+
+/* د) توهج على حافتي الكارت نفسه */
+.nb-edge .card__newmark {
+  top: 0; bottom: 0; width: 18px; margin-top: 0; border-radius: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+  filter: blur(4px);
+}
+.nb-edge .card__newmark[data-side="right"] { right: 0; left: auto; }
+.nb-edge .card__newmark[data-side="left"] {
+  left: 0; right: auto;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
+}
+.nb-edge .card__newmark svg { display: none; }
 /* استثناء مقصود: كارت «منشن» بيفضل أخضر زي ما هو */
 .card--mention .card__icon { background: rgba(47, 191, 155, 0.14); color: #37d2ab; }
 
