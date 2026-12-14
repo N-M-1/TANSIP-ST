@@ -510,9 +510,11 @@ body.is-locked { overflow: hidden; }
 /* تحت 480: الهيدر تلاتة في صف واحد — اللوجو، العدّاد في النص، وزر التواصل بأيقونته بس عشان العدّاد يوسع */
 @media (max-width: 479px) {
   .top { gap: 8px; }
-  .contact-btn { padding: 9px 11px; }
-  .contact-btn span { display: none; }
   .live { font-size: 0.74rem; padding: 6px 12px 7px; gap: 6px; }
+}
+
+@media (max-width: 379px) {
+  .live { font-size: 0.7rem; padding: 6px 10px 7px; gap: 5px; }
 }
 
 @media (max-width: 520px) {
