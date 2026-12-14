@@ -146,7 +146,7 @@ b, strong { font-weight: 600; }
 /* ───────── كروت الأدوات ───────── */
 .cards {
   max-width: var(--wrap); margin: clamp(28px, 5vw, 48px) auto 0; padding: 0 var(--gutter);
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
 }
 .card {
   display: flex; flex-direction: column; align-items: flex-start;
@@ -156,6 +156,7 @@ b, strong { font-weight: 600; }
 .card__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; margin-bottom: 14px; }
 .card--voice .card__icon { background: var(--amber-soft); color: var(--amber); }
 .card--theme .card__icon { background: var(--violet-soft); color: var(--violet); }
+.card--rvo .card__icon { background: var(--raised); color: var(--ink); }
 .card__icon--plus { background: var(--raised); border: 1px dashed var(--line); color: var(--muted); font-size: 1.35rem; }
 .card__title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .card__text { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
