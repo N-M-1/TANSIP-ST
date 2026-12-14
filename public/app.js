@@ -368,7 +368,7 @@ function loadLive(attempt = 1) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 6000)
   api('/api/stats', { signal: ctrl.signal }).then(s => {
-    const n = Number(s && s.active)
+    const n = Number(s && s.ready)
     if (!Number.isFinite(n)) return paintLive('غير متاح دلوقتي')
     paintLive(n > 0 ? `${n.toLocaleString('ar-EG')} حساب شغّال الآن` : '٠ حساب شغّال الآن')
   }).catch(() => {
