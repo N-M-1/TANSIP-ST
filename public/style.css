@@ -1,4 +1,12 @@
 /* تنصيب — صفحة واحدة على أسود صريح: عنوان، كروت، فورم. */
+@font-face {
+  font-family: 'TansipGlyph';
+  src: url('/fonts/math-a.ttf') format('truetype');
+  font-weight: 100 900;
+  unicode-range: U+1D5D4;
+  font-display: swap;
+}
+
 :root {
   --bg: #000000;
   --surface: #0d0d0d;
@@ -20,7 +28,7 @@
   --danger-fill: #cf3350;
   --r-m: 16px;
   --r-l: 22px;
-  --font: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --font: 'TansipGlyph', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --gutter: clamp(18px, 5vw, 32px);
   --wrap: 1000px;
@@ -114,10 +122,18 @@ b, strong { font-weight: 600; }
 }
 
 /* العدّاد الحي */
+.livebar { display: flex; justify-content: center; padding: 14px var(--gutter) 0; }
 .live {
-  max-width: var(--wrap); margin: 16px auto 0; padding: 0 var(--gutter);
+  width: max-content; max-width: 100%; margin: 0; padding: 7px 16px 8px;
   display: flex; align-items: center; gap: 8px;
-  font-size: 0.84rem; font-weight: 500; color: var(--muted);
+  border-radius: 999px;
+  border: 1px solid var(--glass-line-2);
+  background-color: var(--glass-fill-2);
+  background-image: var(--glass-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--glass-hi);
+  font-size: 0.82rem; font-weight: 600; color: var(--ink-2);
 }
 .live__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 191, 155, 0.45); } 70% { box-shadow: 0 0 0 8px rgba(47, 191, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 191, 155, 0); } }
@@ -163,13 +179,6 @@ b, strong { font-weight: 600; }
 .cards.is-carousel.is-dragging { cursor: grabbing; }
 .cards.is-carousel:focus { outline: none; }
 .cards.is-carousel:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: var(--r-l); }
-.cards.is-carousel::before,
-.cards.is-carousel::after {
-  content: ''; position: absolute; top: 0; bottom: 0; width: var(--edge, 24px);
-  z-index: 30; pointer-events: none;
-}
-.cards.is-carousel::before { right: 0; background: linear-gradient(to left, #000 42%, rgba(0, 0, 0, 0)); }
-.cards.is-carousel::after { left: 0; background: linear-gradient(to right, #000 42%, rgba(0, 0, 0, 0)); }
 .cards.is-carousel .card {
   position: absolute; top: 50%; left: 50%;
   width: var(--card-w, 72%); max-width: 460px; min-height: 168px;
@@ -393,7 +402,9 @@ b, strong { font-weight: 600; }
 .chan__row { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; flex-wrap: wrap; }
 .chan__copy { min-width: 0; flex: 1 1 140px; }
 .chan__eyebrow { margin: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 0.76rem; font-weight: 600; color: var(--muted); }
-.chan__title { margin: 2px 0 0; font-size: 1rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
+.chan__title { margin: 2px 0 0; font-size: 1rem; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; text-wrap: balance; }
+.chan__title--tight { font-size: 0.9rem; line-height: 1.55; }
+.chan__tail { white-space: nowrap; }
 .chans .card-dots { margin-top: 14px; }
 
 /* ───────── زجاج بنمط iOS على كل الأسطح ───────── */
