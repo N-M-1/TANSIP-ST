@@ -48,7 +48,9 @@
         const z = -a * 120;
         const ry = a * 22 * (u > 0 ? -1 : 1) * side;
         const sc = 1 - 0.08 * Math.min(a, 1.6);
-        const op = Math.max(0.14, 1 - 0.55 * Math.min(a, 1.8));
+        // الكروت اللي جنب الكارت النشط مش بتظهر خالص وهو واقف،
+        // وبتطلع بالتدريج وهي داخلة وقت السحب (عشان الإحساس بالعمق يفضل)
+        const op = clamp(1 - a * 1.55, 0, 1);
         card.style.transform =
           'translate(-50%, -50%) translate3d(' + x.toFixed(2) + 'px, 0, ' + z.toFixed(2) + 'px) ' +
           'rotateY(' + ry.toFixed(2) + 'deg) scale(' + sc.toFixed(3) + ')';
