@@ -161,49 +161,15 @@ b, strong { font-weight: 600; }
 .card__icon--plus { background: var(--raised); border: 1px dashed var(--line); color: var(--muted); font-size: 1.35rem; }
 .card__title { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
 .card__text { margin: 4px 0 0; color: var(--muted); font-size: 0.94rem; line-height: 1.6; }
-/* مؤشر «أمر جديد» على جنبي الكارت — ٤ نسخ: ?nb=bars (افتراضي) | ?nb=chev | ?nb=dots | ?nb=edge */
+/* مؤشر «أمر جديد»: نقطة بيضاء متوهجة على الجنب اليمين للكارت */
 .card__newmark {
-  position: absolute; top: 0; bottom: 0; width: 3px; border-radius: 999px;
-  background: #ffffff; filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85));
+  position: absolute; top: 50%; right: -10px; left: auto; margin-top: -3.5px;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #ffffff; filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
   opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
 }
-.card__newmark[data-side="right"] { right: -12px; }
-.card__newmark[data-side="left"] { left: -12px; }
-.card__newmark svg { display: none; }
 .card--rvo.is-active .card__newmark { opacity: 1; }
 .card__newmark.is-gone { display: none; }
-
-/* ب) سهم */
-.nb-chev .card__newmark {
-  top: 50%; bottom: auto; width: auto; height: auto; margin-top: -8px;
-  background: none; border-radius: 0; color: #ffffff;
-  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
-}
-.nb-chev .card__newmark svg { display: block; }
-.nb-chev .card__newmark[data-side="left"] svg { transform: scaleX(-1); }
-
-/* ج) نقطتين متوهجتين */
-.nb-dots .card__newmark {
-  top: 50%; bottom: auto; width: 7px; height: 7px; margin-top: -3.5px;
-  border-radius: 50%; background: #ffffff;
-  filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
-}
-.nb-dots .card__newmark[data-side="right"] { right: -10px; }
-.nb-dots .card__newmark[data-side="left"] { left: -10px; }
-.nb-dots .card__newmark svg { display: none; }
-
-/* د) توهج على حافتي الكارت نفسه */
-.nb-edge .card__newmark {
-  top: 0; bottom: 0; width: 18px; margin-top: 0; border-radius: 0;
-  background: linear-gradient(to left, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
-  filter: blur(4px);
-}
-.nb-edge .card__newmark[data-side="right"] { right: 0; left: auto; }
-.nb-edge .card__newmark[data-side="left"] {
-  left: 0; right: auto;
-  background: linear-gradient(to right, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0));
-}
-.nb-edge .card__newmark svg { display: none; }
 /* استثناء مقصود: كارت «منشن» بيفضل أخضر زي ما هو */
 .card--mention .card__icon { background: rgba(47, 191, 155, 0.14); color: #37d2ab; }
 
