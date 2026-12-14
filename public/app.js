@@ -362,11 +362,24 @@ el.unlinkYes.addEventListener('click', async () => {
   el.phone.value = ''; show(el.pNumber, 1)
 })
 
+/* ───────── عدّاد الحسابات ───────── */
+function paintLive(text) { el.liveText.textContent = text; el.live.hidden = false }
+function loadLive(attempt = 1) {
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), 6000)
+  api('/api/stats', { signal: ctrl.signal }).then(s => {
+    const n = Number(s && s.active)
+    if (!Number.isFinite(n)) return paintLive('غير متاح دلوقتي')
+    paintLive(n > 0 ? `${n.toLocaleString('ar-EG')} حساب شغّال الآن` : '٠ حساب شغّال الآن')
+  }).catch(() => {
+    paintLive('غير متاح دلوقتي')
+    if (attempt < 3) setTimeout(() => loadLive(attempt + 1), attempt * 8000)
+  }).finally(() => clearTimeout(timer))
+}
+
 /* ───────── البداية ───────── */
 async function init() {
-  api('/api/stats').then(s => {
-    if (s.active > 0) { el.liveText.textContent = `${s.active.toLocaleString('ar-EG')} حساب شغّال الآن`; el.live.hidden = false }
-  }).catch(() => {})
+  loadLive()
 
   if (!state.token) return
   try {
