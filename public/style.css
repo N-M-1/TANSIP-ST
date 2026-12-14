@@ -69,6 +69,10 @@ b, strong { font-weight: 600; }
 }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); justify-self: start; }
 .brand__mark { width: 60px; height: 60px; flex: none; }
+
+/* حلقة «تنصيب» بتلف حوالين الجمجمة، والجمجمة ثابتة في مكانها */
+@keyframes brand-ring-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.brand__ring { transform-origin: 0 0; transform-box: view-box; animation: brand-ring-spin 25s linear infinite; will-change: transform; }
 .brand__name { font-size: 1.35rem; font-weight: 700; line-height: 1; color: var(--ink); }
 
 .contact-btn {
@@ -394,6 +398,8 @@ b, strong { font-weight: 600; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   /* أيقونة القناة: حركة صغيرة مقصودة، بنسيبها شغالة حتى لو الجهاز مقلل الحركة */
   .wave--in, .wave--out { animation-duration: 2s !important; animation-iteration-count: infinite !important; }
+  /* شعار الهيدر: الحلقة تقف ثابتة لما الجهاز مقلل الحركة */
+  .brand__ring { animation: none !important; }
 }
 
 /* ───────── كاروسيل القنوات ───────── */
