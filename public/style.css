@@ -64,10 +64,10 @@ b, strong { font-weight: 600; }
 
 /* ───────── الهيدر ───────── */
 .top {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
   max-width: var(--wrap); margin: 0 auto; padding: 20px var(--gutter);
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--accent); justify-self: start; }
 .brand__mark { width: 34px; height: 34px; flex: none; }
 .brand__name { font-size: 1.35rem; font-weight: 700; line-height: 1; color: var(--ink); }
 
@@ -122,7 +122,7 @@ b, strong { font-weight: 600; }
 }
 
 /* العدّاد الحي */
-.livebar { display: flex; justify-content: center; padding: 14px var(--gutter) 0; }
+.livebar { display: flex; justify-content: center; min-width: 0; }
 .live {
   width: max-content; max-width: 100%; margin: 0; padding: 7px 16px 8px;
   display: flex; align-items: center; gap: 8px;
@@ -134,6 +134,7 @@ b, strong { font-weight: 600; }
   backdrop-filter: blur(14px) saturate(150%);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--glass-hi);
   font-size: 0.82rem; font-weight: 600; color: var(--ink-2);
+  white-space: nowrap;
 }
 .live__dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: ping 2.4s infinite; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(47, 191, 155, 0.45); } 70% { box-shadow: 0 0 0 8px rgba(47, 191, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(47, 191, 155, 0); } }
@@ -499,6 +500,20 @@ b, strong { font-weight: 600; }
 }
 .sheet__close:hover { color: var(--ink); background: rgba(255, 255, 255, 0.12); }
 body.is-locked { overflow: hidden; }
+
+/* فوق 900: العدّاد في نص الهيدر بالظبط، والطرفين على الحياد */
+@media (min-width: 900px) {
+  .top { grid-template-columns: 1fr auto 1fr; }
+  .contact-btn { justify-self: end; }
+}
+
+/* تحت 480: الهيدر تلاتة في صف واحد — اللوجو، العدّاد في النص، وزر التواصل بأيقونته بس عشان العدّاد يوسع */
+@media (max-width: 479px) {
+  .top { gap: 8px; }
+  .contact-btn { padding: 9px 11px; }
+  .contact-btn span { display: none; }
+  .live { font-size: 0.74rem; padding: 6px 12px 7px; gap: 6px; }
+}
 
 @media (max-width: 520px) {
   .chans__stage.is-carousel .card { width: 90%; }
