@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=5a8c9197">
+  <link rel="stylesheet" href="/style.css?v=5554493c">
 </head>
 <body>
   <a class="skip" href="#install">انتقل إلى التنصيب</a>
@@ -84,6 +84,8 @@
 
     <h1 class="hero">أدوات على رقمك، من غير أوامر.</h1>
 
+    <p class="newhint" id="newHint"><span class="newhint__dot" aria-hidden="true"></span>فيه أمر جديد في الكروسل</p>
+
     <div class="cards" id="cards" data-carousel data-dots="cardDots" role="region" aria-roledescription="carousel" aria-label="الميزات" tabindex="0">
       <article class="card card--voice">
         <span class="card__icon" aria-hidden="true">
@@ -110,6 +112,7 @@
       </article>
 
       <article class="card card--rvo">
+        <span class="card__new" data-new-id="rvo">NEW</span>
         <span class="card__icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22"><path d="M2.6 12S6.2 6.6 12 6.6 21.4 12 21.4 12 17.8 17.4 12 17.4 2.6 12 2.6 12z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill="none"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/></svg>
         </span>
@@ -246,6 +249,7 @@
 
   <script src="/carousel.js?v=63fbbde2"></script>
   <script src="/channel.js?v=fb88dd01"></script>
+  <script src="/new-badge.js?v=e83dfb65"></script>
   <script src="/app.js?v=b6cb3c32" type="module"></script>
 </body>
 </html>
