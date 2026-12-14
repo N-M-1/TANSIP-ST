@@ -9,9 +9,10 @@
   const btn = document.getElementById('chSheetBtn');
   const closeBtn = sheet.querySelector('.sheet__close');
   let lastTrigger = null;
+  let lastKeyboard = false;
   let hideTimer = 0;
 
-  function open(trigger) {
+  function open(trigger, viaKeyboard) {
     const card = trigger.closest('[data-name]');
     if (!card) return;
     const nm = card.getAttribute('data-name') || '';
@@ -26,6 +27,7 @@
     if (btn) btn.href = url;
 
     lastTrigger = trigger;
+    lastKeyboard = !!viaKeyboard;
     clearTimeout(hideTimer);
     sheet.hidden = false;
     document.body.classList.add('is-locked');
@@ -49,8 +51,11 @@
     hideTimer = setTimeout(() => {
       sheet.hidden = true;
     }, 340);
-    if (lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
+    // نرجّع التركيز للزرار بس لو الفتح كان من الكيبورد،
+    // عشان مايظهرش إطار تركيز أخضر بعد ما تقفل باللمس
+    if (lastKeyboard && lastTrigger && lastTrigger.focus) lastTrigger.focus({ preventScroll: true });
     lastTrigger = null;
+    lastKeyboard = false;
   }
 
   // الكاروسيل بيمسك المؤشر (pointer capture) فحدث الضغط ممكن يوصل للحاوية
@@ -85,7 +90,7 @@
     downTarget = null;
     if (trigger) {
       e.preventDefault();
-      open(trigger);
+      open(trigger, e.detail === 0);
     }
   }, true);
 
