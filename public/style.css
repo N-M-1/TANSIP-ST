@@ -568,6 +568,8 @@ body.is-locked { overflow: hidden; }
 body.ch-row .chanrow {
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   max-width: var(--wrap); margin: 0 auto; padding: 8px var(--gutter) 0;
+  -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
+  mask-image: linear-gradient(to left, #000 88%, transparent);
 }
 body.ch-row .chanrow::-webkit-scrollbar { display: none; }
 body.ch-row #chansSection { display: none; }
