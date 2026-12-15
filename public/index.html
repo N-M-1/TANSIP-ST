@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/style.css?v=4132a7d3">
+  <link rel="stylesheet" href="/style.css?v=6d379046">
 </head>
 <body>
   <a class="skip" href="#install">انتقل إلى التنصيب</a>
@@ -36,7 +36,24 @@
   </header>
 
   <main>
-  <section class="chans" aria-label="قنوات المطوّر">
+  <section class="chanrow" id="chanRow" aria-label="قنوات المطوّر">
+    <a class="chanrow__item" href="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i" target="_blank" rel="noopener" data-follow data-name="ستيكر بصوت يبو عمو" data-pp="/img/ch-voice.jpg" data-url="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i">
+      <span class="chanrow__name">ستيكر بصوت يبو عمو</span><span class="chanrow__cta">تابع</span>
+    </a>
+    <a class="chanrow__item" href="https://whatsapp.com/channel/0029VbCQhBU545v1ktp7X51A" target="_blank" rel="noopener" data-follow data-name="Whatsapp | Hacking بالعربي" data-pp="/img/ch-hacking.jpg" data-url="https://whatsapp.com/channel/0029VbCQhBU545v1ktp7X51A">
+      <span class="chanrow__name">Whatsapp | Hacking بالعربي</span><span class="chanrow__cta">تابع</span>
+    </a>
+    <a class="chanrow__item" href="https://whatsapp.com/channel/0029VbDDbMwDeON7YXdZrL20" target="_blank" rel="noopener" data-follow data-name="هسمعڪ الحته اللي بتوجعڪ | 𝗔" data-pp="/img/ch-songs.jpg" data-url="https://whatsapp.com/channel/0029VbDDbMwDeON7YXdZrL20">
+      <span class="chanrow__name">هسمعڪ الحته اللي بتوجعڪ</span><span class="chanrow__cta">تابع</span>
+    </a>
+  </section>
+
+  <section class="chans" aria-label="إعلانات">
+    <div class="cards chans__stage" id="adCards" data-carousel data-dots="adDots" role="region" aria-roledescription="carousel" aria-label="إعلانات" tabindex="0"></div>
+    <div class="card-dots" id="adDots" role="group" aria-label="التنقل بين الإعلانات"></div>
+  </section>
+
+  <section class="chans" id="chansSection" aria-label="قنوات المطوّر">
     <div class="cards chans__stage" id="chanCards" data-carousel data-dots="chanDots" role="region" aria-roledescription="carousel" aria-label="قنوات المطوّر" tabindex="0">
       <article class="card chan" data-name="ستيكر بصوت يبو عمو" data-pp="/img/ch-voice.jpg" data-url="https://whatsapp.com/channel/0029VbDrdOuEAKWOOA6SfA1i">
         <div class="chan__row">
@@ -246,6 +263,7 @@
     </div>
   </div>
 
+  <script src="/ads.js?v=b319d0f5"></script>
   <script src="/carousel.js?v=63fbbde2"></script>
   <script src="/channel.js?v=fb88dd01"></script>
   <script src="/new-badge.js?v=68b358d4"></script>

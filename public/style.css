@@ -541,3 +541,43 @@ body.is-locked { overflow: hidden; }
   .follow-btn { padding: 8px 14px; font-size: 0.86rem; }
   .sheet__pp { width: 92px; height: 92px; }
 }
+
+/* ───────── إعلانات الكاروسيل العلوي ───────── */
+/* نفس ارتفاع كارت القناة اللي كان في المكان ده، عشان حجم الكاروسيل مايتغيرش */
+.card--ad { justify-content: center; }
+.chans__stage.is-carousel .card--ad { min-height: 108px; }
+.ad__badge {
+  margin: 0; display: inline-flex; align-items: center; gap: 6px;
+  padding: 1px 9px; border-radius: 999px;
+  border: 1px solid var(--glass-line-2); background: var(--glass-fill-2);
+  font-size: 0.72rem; font-weight: 700; color: #ffffff;
+}
+.ad__cta {
+  display: inline-flex; align-items: center; gap: 5px; flex: none;
+  padding: 9px 18px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--raised);
+  color: var(--accent); font-weight: 600; font-size: 0.9rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+.ad__cta:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ad__cta svg { flex: none; }
+.ad__cta:hover { text-decoration: underline; }
+
+/* ───────── صف القنوات الرفيع (بديل ?ch=row) ───────── */
+.chanrow { display: none; }
+body.ch-row .chanrow {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  max-width: var(--wrap); margin: 0 auto; padding: 8px var(--gutter) 0;
+}
+body.ch-row .chanrow::-webkit-scrollbar { display: none; }
+body.ch-row #chansSection { display: none; }
+.chanrow__item {
+  display: inline-flex; align-items: center; gap: 8px; flex: none;
+  padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: 0.82rem; font-weight: 600; line-height: 1.4;
+  transition: border-color 0.15s;
+}
+.chanrow__item:hover { border-color: var(--accent); }
+.chanrow__name { white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+.chanrow__cta { color: var(--accent); font-size: 0.78rem; font-weight: 700; }
