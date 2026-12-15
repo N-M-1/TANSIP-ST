@@ -560,6 +560,16 @@ body.is-locked { overflow: hidden; }
   transition: background 0.15s, border-color 0.15s;
 }
 .ad__cta:hover { border-color: var(--accent); background: var(--accent-soft); }
+.ad__cta--wide { justify-content: center; width: 100%; }
+.ad__wrap { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.ad__head { display: flex; align-items: center; gap: 12px; width: 100%; }
+.ad__pp { width: 64px; height: 64px; flex: none; border-radius: 16px; object-fit: cover; border: 1px solid var(--glass-line-2); background: var(--raised); }
+.ad__copy { min-width: 0; flex: 1 1 auto; text-align: start; }
+.ad__text { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.55; }
+/* إعلان واحد: كارت ثابت في نفس مكان الكاروسيل بدل ما يبقى سلايد بيلف على نفسه */
+.chans__stage:not(.is-carousel) { display: flex; justify-content: center; }
+.chans__stage:not(.is-carousel) .card--ad { width: 82%; max-width: 520px; margin: 0; }
+@media (max-width: 520px) { .chans__stage:not(.is-carousel) .card--ad { width: 100%; } }
 .ad__cta svg { flex: none; }
 .ad__cta:hover { text-decoration: underline; }
 
