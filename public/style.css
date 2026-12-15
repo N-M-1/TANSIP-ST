@@ -563,16 +563,14 @@ body.is-locked { overflow: hidden; }
 .ad__cta svg { flex: none; }
 .ad__cta:hover { text-decoration: underline; }
 
-/* ───────── صف القنوات الرفيع (بديل ?ch=row) ───────── */
-.chanrow { display: none; }
-body.ch-row .chanrow {
+/* ───────── صف القنوات الرفيع تحت الهيدر ───────── */
+.chanrow {
   display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
   max-width: var(--wrap); margin: 0 auto; padding: 8px var(--gutter) 0;
   -webkit-mask-image: linear-gradient(to left, #000 88%, transparent);
   mask-image: linear-gradient(to left, #000 88%, transparent);
 }
-body.ch-row .chanrow::-webkit-scrollbar { display: none; }
-body.ch-row #chansSection { display: none; }
+.chanrow::-webkit-scrollbar { display: none; }
 .chanrow__item {
   display: inline-flex; align-items: center; gap: 8px; flex: none;
   padding: 6px 12px; border-radius: 999px; text-decoration: none;

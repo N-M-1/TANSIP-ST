@@ -37,7 +37,4 @@ const ADS = [
       ' aria-label="الإعلان ' + (i + 1) + '"></button>'
     ).join('');
   }
-
-  // بديل مؤقت لمكان القنوات: ?ch=row يخليها صف رفيع تحت الهيدر بدل الكاروسيل
-  if (/[?&]ch=row/.test(location.search)) document.body.classList.add('ch-row');
 })();
