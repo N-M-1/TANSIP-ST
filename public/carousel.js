@@ -26,6 +26,12 @@
 
     stage.classList.add('is-carousel');
 
+    // تبديل تلقائي اختياري: data-autoplay="5000" على الحاوية (بالمللي ثانية)
+    const autoMs = Number(stage.getAttribute('data-autoplay')) || 0
+    const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    let autoTimer = 0
+    let autoHold = false
+
     // أقرب مسافة بين كرتين على الدايرة
     const wrap = (u) => u - total * Math.round(u / total);
 
@@ -105,9 +111,21 @@
       }, 600);
     }
 
+    // التبديل التلقائي: بيقف مؤقتًا لو المستخدم بيسحب أو واقف بالماوس، ولو التاب مش ظاهر
+    function autoStart() {
+      if (!autoMs || reduce || autoTimer || total < 2) return
+      autoTimer = setInterval(() => {
+        if (autoHold || document.hidden) return
+        startMove()
+        go(Math.round(pos) + 1)
+        endMove()
+      }, autoMs)
+    }
+
     stage.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       drag = { id: e.pointerId, x: e.clientX, from: pos, moved: false, lastX: e.clientX, lastT: performance.now(), v: 0 };
+      autoHold = true;
       stage.classList.add('is-dragging');
       startMove();
       try {
@@ -211,6 +229,15 @@
         measure();
         paint();
       });
+    }
+
+    if (autoMs) {
+      window.addEventListener('pointerup', () => { autoHold = false; });
+      window.addEventListener('pointercancel', () => { autoHold = false; });
+      stage.addEventListener('mouseenter', () => { autoHold = true; });
+      stage.addEventListener('mouseleave', () => { autoHold = false; });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) autoHold = false; });
+      autoStart();
     }
 
     measure();
