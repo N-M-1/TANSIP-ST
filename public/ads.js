@@ -9,6 +9,7 @@ const ADS = [
     text: 'ريل أو صورة أو كاروسيل — ابعت اللينك لوحده أو مع قص',
     cta: 'نصّب وجرّبه',
     href: '#install',
+    img: '/img/ad-instagram.png',
   },
   {
     badge: 'جديد',
