@@ -364,17 +364,25 @@ el.unlinkYes.addEventListener('click', async () => {
 
 /* ───────── عدّاد الحسابات ───────── */
 function paintLive(text) { el.liveText.textContent = text; el.live.hidden = false }
+let liveRefresh = 0
 function loadLive(attempt = 1) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), 6000)
-  api('/api/stats', { signal: ctrl.signal }).then(s => {
+  api('/api/stats', { signal: ctrl.signal, cache: 'no-store' }).then(s => {
     const n = Number(s && s.ready)
     if (!Number.isFinite(n)) return paintLive('غير متاح دلوقتي')
     paintLive(n > 0 ? `${n.toLocaleString('ar-EG')} حساب شغّال الآن` : '٠ حساب شغّال الآن')
   }).catch(() => {
     paintLive('غير متاح دلوقتي')
     if (attempt < 3) setTimeout(() => loadLive(attempt + 1), attempt * 8000)
-  }).finally(() => clearTimeout(timer))
+  }).finally(() => {
+    clearTimeout(timer)
+    // تحديث دوري عشان الرقم مايفضلش واقف على قيمة لحظية قديمة
+    if (attempt === 1) {
+      clearTimeout(liveRefresh)
+      liveRefresh = setTimeout(() => loadLive(1), 60000)
+    }
+  })
 }
 
 /* ───────── البداية ───────── */
