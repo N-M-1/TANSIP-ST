@@ -380,6 +380,8 @@ b, strong { font-weight: 600; }
 .done__check { width: 48px; height: 48px; flex: none; }
 .done__title { margin: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
 .done__num { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 0.88rem; color: var(--muted); }
+.done__note { margin: 0 0 14px; padding: 10px 13px; background: var(--amber-soft); border-radius: 11px; font-size: 0.85rem; line-height: 1.6; color: var(--amber); }
+#replaceBtn { width: 100%; margin-top: 12px; }
 .tips { margin: 0; padding-inline-start: 1.1em; display: grid; gap: 6px; font-size: 0.9rem; color: var(--ink-2); }
 .tips li::marker { color: var(--accent); }
 .unlink { margin-top: 6px; }

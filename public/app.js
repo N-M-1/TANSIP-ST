@@ -93,6 +93,25 @@ const store = {
   del: k => { try { localStorage.removeItem(k) } catch {} }
 }
 
+// سجل الربط الدائم: التوكن والرقم بيفضلوا محفوظين على جهاز الزائر، فالزرار «فصل الجلسة»
+// مايختفيش بعد ريفريش ولا بعد قفل المتصفح ولا قفل التبويب — بيختفي بس لما المستخدم نفسه يفصل.
+const LINK_KEY = 'st.link'
+function readLink() {
+  try {
+    const raw = store.get(LINK_KEY)
+    if (!raw) return null
+    const v = JSON.parse(raw)
+    return v && typeof v.token === 'string' && v.token ? v : null
+  } catch { return null }
+}
+function saveLink(token, number) {
+  if (!token) return
+  store.set(LINK_KEY, JSON.stringify({ token, number: number || '', at: Date.now() }))
+}
+function clearLink() {
+  store.del(LINK_KEY); store.del('st.token'); store.del('st.number')
+}
+
 const el = {
   steps: [...document.querySelectorAll('.steps__item')],
   pNumber: $('panelNumber'), pCode: $('panelCode'), pRetry: $('panelRetry'), pDone: $('panelDone'),
@@ -104,10 +123,12 @@ const el = {
   retryTitle: $('retryTitle'), retryBody: $('retryBody'), retryBtn: $('retryBtn'),
   doneNum: $('doneNum'), openChat: $('openChat'),
   unlinkBtn: $('unlinkBtn'), unlinkConfirm: $('unlinkConfirm'), unlinkYes: $('unlinkYes'), unlinkNo: $('unlinkNo'),
+  doneNote: $('doneNote'),
+  replaceBtn: $('replaceBtn'), replaceConfirm: $('replaceConfirm'), replaceYes: $('replaceYes'), replaceNo: $('replaceNo'),
   live: $('live'), liveText: $('liveText')
 }
 
-const state = { country: COUNTRIES[0], token: store.get('st.token') || '', number: '', code: '', poll: null, tick: null, statusTimer: null }
+const state = { country: COUNTRIES[0], token: store.get('st.token') || '', number: '', code: '', pendingNumber: '', poll: null, tick: null, statusTimer: null }
 
 /* ───────── مساعدات ───────── */
 function show(panel, step) {
@@ -149,7 +170,11 @@ async function api(path, opts) {
   const res = await fetch(path, opts)
   let data = {}
   try { data = await res.json() } catch {}
-  if (!res.ok) throw new Error(data?.error?.message || 'حصل خطأ. حاول مرة أخرى.')
+  if (!res.ok) {
+    const err = new Error(data?.error?.message || 'حصل خطأ. حاول مرة أخرى.')
+    err.code = data?.error?.code || ''
+    throw err
+  }
   return data
 }
 
@@ -229,9 +254,10 @@ function normalizedNumber() {
 }
 
 /* ───────── طلب الكود ───────── */
-async function requestCode(btn) {
+async function requestCode(btn, opts = {}) {
   const { national, full } = normalizedNumber()
-  if (national.length < 6 || national.length > 12) {
+  const number = opts.number || full
+  if (!opts.number && (national.length < 6 || national.length > 12)) {
     setError('الرقم قصير أو طويل. اكتبه بدون الصفر الأول واتأكد من الدولة.')
     el.phone.focus(); return
   }
@@ -240,13 +266,15 @@ async function requestCode(btn) {
     const out = await api('/api/pair', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ number: full, previousToken: state.token })
+      body: JSON.stringify({ number, previousToken: state.token, replace: opts.replace === true })
     })
-    state.token = out.token; state.number = full; state.code = out.code
-    store.set('st.token', out.token); store.set('st.number', full)
+    state.token = out.token; state.number = number; state.code = out.code
+    store.set('st.token', out.token); store.set('st.number', number)
     showCode(out.code, out.expiresIn || 60)
   } catch (e) {
-    if (btn === el.retryBtn) { showRetry('تعذّر طلب كود جديد', e.message) } else { setError(e.message); el.phone.focus() }
+    if (e.code === 'ALREADY_INSTALLED') { showInstalled(number); return }
+    if (btn === el.retryBtn || btn === el.replaceYes) { showRetry('تعذّر طلب كود جديد', e.message) }
+    else { setError(e.message); el.phone.focus() }
   } finally { busy(btn, false) }
 }
 
@@ -316,6 +344,20 @@ async function checkStatus() {
 function showRetry(title, body) {
   stopTimers()
   el.retryTitle.textContent = title; el.retryBody.textContent = body
+  el.retryBtn.hidden = false
+  el.replaceBtn.hidden = true; el.replaceConfirm.hidden = true
+  show(el.pRetry, 2)
+}
+
+// الرقم عليه جلسة شغالة على السيرفر: بنقول للمستخدم ونعرض عليه يفصل القديمة وينصّب من جديد
+function showInstalled(number) {
+  stopTimers()
+  el.retryTitle.textContent = 'البوت منصّب بالفعل'
+  el.retryBody.textContent = 'الرقم ده عليه جلسة شغالة على السيرفر. لو انت شايل البوت من واتساب أو مش عارف تنصّبه تاني، افصل الجلسة القديمة من هنا وأنصّبه من جديد.'
+  el.retryBtn.hidden = true
+  el.replaceConfirm.hidden = true
+  el.replaceBtn.hidden = false
+  state.pendingNumber = number
   show(el.pRetry, 2)
 }
 
@@ -335,21 +377,39 @@ el.copyBtn.addEventListener('click', async () => {
 /* ───────── تم التنصيب ───────── */
 function showDone(number) {
   stopTimers()
-  state.number = number
-  el.doneNum.textContent = maskNumber(number)
-  el.openChat.href = 'https://wa.me/' + encodeURIComponent(number)
+  state.number = number || state.number || ''
+  const num = state.number
+  el.doneNum.textContent = num ? maskNumber(num) : ''
+  el.doneNum.hidden = !num
+  if (num) { el.openChat.href = 'https://wa.me/' + encodeURIComponent(num); el.openChat.hidden = false }
   el.unlinkConfirm.hidden = true; el.unlinkBtn.hidden = false
+  el.doneNote.hidden = true
+  saveLink(state.token, num)
   show(el.pDone, 4)
-  // مراقبة هادئة: لو اتفصل من الموبايل نعرف
-  state.statusTimer = setInterval(async () => {
-    try {
-      const s = await api('/api/status?token=' + encodeURIComponent(state.token))
-      if (['unknown', 'removed', 'loggedOut'].includes(s.state)) {
-        stopTimers(); store.del('st.token'); state.token = ''
-        showRetry('البوت اتفصل', 'الجهاز اتفصل من واتساب. تقدر تنصّبه تاني في أي وقت.')
-      }
-    } catch {}
-  }, 20000)
+  // مراقبة هادئة: لو اتفصل من الموبايل نعرف — الزرار بيفضل ظاهر برضه
+  state.statusTimer = setInterval(checkLink, 20000)
+}
+
+// تأكيد حالة الربط من غير ما نمسح حاجة: الزرار بيفضل موجود لحد ما المستخدم يفصل بنفسه
+async function checkLink() {
+  if (!state.token) return
+  let s
+  try { s = await api('/api/status?token=' + encodeURIComponent(state.token)) } catch { return }
+  if (s.number && s.number !== state.number) {
+    state.number = s.number
+    el.doneNum.textContent = maskNumber(s.number)
+    el.doneNum.hidden = false
+    el.openChat.href = 'https://wa.me/' + encodeURIComponent(s.number)
+    el.openChat.hidden = false
+    saveLink(state.token, s.number)
+  }
+  if (['unknown', 'removed', 'loggedOut', 'stopped'].includes(s.state)) markOffline()
+  else el.doneNote.hidden = true
+}
+
+function markOffline() {
+  el.doneNote.textContent = 'البوت مش متصل دلوقتي — الجلسة مش شغالة على السيرفر. تقدر تفصلها من هنا وتنصّبه من جديد.'
+  el.doneNote.hidden = false
 }
 
 el.unlinkBtn.addEventListener('click', () => { el.unlinkConfirm.hidden = false; el.unlinkBtn.hidden = true; el.unlinkNo.focus() })
@@ -358,9 +418,15 @@ el.unlinkYes.addEventListener('click', async () => {
   busy(el.unlinkYes, true)
   try { await api('/api/unlink', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: state.token }) }) } catch {}
   busy(el.unlinkYes, false)
-  stopTimers(); store.del('st.token'); store.del('st.number'); state.token = ''
-  el.phone.value = ''; show(el.pNumber, 1)
+  stopTimers(); clearLink(); state.token = ''; state.number = ''
+  el.phone.value = ''; el.doneNote.hidden = true
+  show(el.pNumber, 1)
 })
+
+// فصل الجلسة القديمة وأنصّب من جديد (لما السيرفر يقول «منصّب بالفعل»)
+el.replaceBtn.addEventListener('click', () => { el.replaceConfirm.hidden = false; el.replaceBtn.hidden = true; el.replaceYes.focus() })
+el.replaceNo.addEventListener('click', () => { el.replaceConfirm.hidden = true; el.replaceBtn.hidden = false; el.replaceBtn.focus() })
+el.replaceYes.addEventListener('click', () => requestCode(el.replaceYes, { replace: true, number: state.pendingNumber }))
 
 /* ───────── عدّاد الحسابات ───────── */
 function paintLive(text) { el.liveText.textContent = text; el.live.hidden = false }
@@ -389,10 +455,22 @@ function loadLive(attempt = 1) {
 async function init() {
   loadLive()
 
+  // فيه ربط محفوظ على الجهاز: الزرار يظهر فورًا، من غير أي انتظار للسيرفر
+  const link = readLink()
+  if (link) {
+    state.token = link.token
+    state.number = link.number || store.get('st.number') || ''
+    const match = [...COUNTRIES].sort((a, b) => b[2].length - a[2].length).find(c => (state.number || '').startsWith(c[2]))
+    if (match) setCountry(match)
+    showDone(state.number)
+    checkLink()
+    return
+  }
+
   if (!state.token) return
   try {
     const s = await api('/api/status?token=' + encodeURIComponent(state.token))
-    if (s.state === 'connected' || s.state === 'reconnecting') {
+    if (s.state === 'connected' || s.state === 'reconnecting' || s.state === 'stopped') {
       const saved = store.get('st.number')
       const match = [...COUNTRIES].sort((a, b) => b[2].length - a[2].length).find(c => (saved || '').startsWith(c[2]))
       if (match) setCountry(match)
