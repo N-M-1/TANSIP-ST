@@ -124,11 +124,10 @@ const el = {
   doneNum: $('doneNum'), openChat: $('openChat'),
   unlinkBtn: $('unlinkBtn'), unlinkConfirm: $('unlinkConfirm'), unlinkYes: $('unlinkYes'), unlinkNo: $('unlinkNo'),
   doneNote: $('doneNote'),
-  replaceBtn: $('replaceBtn'), replaceConfirm: $('replaceConfirm'), replaceYes: $('replaceYes'), replaceNo: $('replaceNo'),
   live: $('live'), liveText: $('liveText')
 }
 
-const state = { country: COUNTRIES[0], token: store.get('st.token') || '', number: '', code: '', pendingNumber: '', poll: null, tick: null, statusTimer: null }
+const state = { country: COUNTRIES[0], token: store.get('st.token') || '', number: '', code: '', poll: null, tick: null, statusTimer: null }
 
 /* ───────── مساعدات ───────── */
 function show(panel, step) {
@@ -254,10 +253,10 @@ function normalizedNumber() {
 }
 
 /* ───────── طلب الكود ───────── */
-async function requestCode(btn, opts = {}) {
+async function requestCode(btn) {
   const { national, full } = normalizedNumber()
-  const number = opts.number || full
-  if (!opts.number && (national.length < 6 || national.length > 12)) {
+  const number = full
+  if (national.length < 6 || national.length > 12) {
     setError('الرقم قصير أو طويل. اكتبه بدون الصفر الأول واتأكد من الدولة.')
     el.phone.focus(); return
   }
@@ -266,14 +265,13 @@ async function requestCode(btn, opts = {}) {
     const out = await api('/api/pair', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ number, previousToken: state.token, replace: opts.replace === true })
+      body: JSON.stringify({ number, previousToken: state.token })
     })
     state.token = out.token; state.number = number; state.code = out.code
     store.set('st.token', out.token); store.set('st.number', number)
     showCode(out.code, out.expiresIn || 60)
   } catch (e) {
-    if (e.code === 'ALREADY_INSTALLED') { showInstalled(number); return }
-    if (btn === el.retryBtn || btn === el.replaceYes) { showRetry('تعذّر طلب كود جديد', e.message) }
+    if (btn === el.retryBtn) { showRetry('تعذّر طلب كود جديد', e.message) }
     else { setError(e.message); el.phone.focus() }
   } finally { busy(btn, false) }
 }
@@ -345,21 +343,9 @@ function showRetry(title, body) {
   stopTimers()
   el.retryTitle.textContent = title; el.retryBody.textContent = body
   el.retryBtn.hidden = false
-  el.replaceBtn.hidden = true; el.replaceConfirm.hidden = true
   show(el.pRetry, 2)
 }
 
-// الرقم عليه جلسة شغالة على السيرفر: بنقول للمستخدم ونعرض عليه يفصل القديمة وينصّب من جديد
-function showInstalled(number) {
-  stopTimers()
-  el.retryTitle.textContent = 'البوت منصّب بالفعل'
-  el.retryBody.textContent = 'الرقم ده عليه جلسة شغالة على السيرفر. لو انت شايل البوت من واتساب أو مش عارف تنصّبه تاني، افصل الجلسة القديمة من هنا وأنصّبه من جديد.'
-  el.retryBtn.hidden = true
-  el.replaceConfirm.hidden = true
-  el.replaceBtn.hidden = false
-  state.pendingNumber = number
-  show(el.pRetry, 2)
-}
 
 /* ───────── نسخ الكود ───────── */
 el.copyBtn.addEventListener('click', async () => {
@@ -423,10 +409,6 @@ el.unlinkYes.addEventListener('click', async () => {
   show(el.pNumber, 1)
 })
 
-// فصل الجلسة القديمة وأنصّب من جديد (لما السيرفر يقول «منصّب بالفعل»)
-el.replaceBtn.addEventListener('click', () => { el.replaceConfirm.hidden = false; el.replaceBtn.hidden = true; el.replaceYes.focus() })
-el.replaceNo.addEventListener('click', () => { el.replaceConfirm.hidden = true; el.replaceBtn.hidden = false; el.replaceBtn.focus() })
-el.replaceYes.addEventListener('click', () => requestCode(el.replaceYes, { replace: true, number: state.pendingNumber }))
 
 /* ───────── عدّاد الحسابات ───────── */
 function paintLive(text) { el.liveText.textContent = text; el.live.hidden = false }
